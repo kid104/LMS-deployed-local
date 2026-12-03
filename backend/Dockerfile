@@ -21,6 +21,6 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.war app.war
 
-EXPOSE 10000
+EXPOSE 8080
 
 ENTRYPOINT ["java", "-XX:MaxRAMPercentage=65.0", "-jar", "app.war"]

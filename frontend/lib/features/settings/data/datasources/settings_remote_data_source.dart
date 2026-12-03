@@ -8,7 +8,7 @@ import '../../../../core/utils/image_content_type.dart';
 import '../../../../core/config/api_config.dart';
 
 class SettingsRemoteDataSource {
-  static const String baseUrl = '${ApiConfig.baseUrl}/settings';
+  static final String baseUrl = '${ApiConfig.baseUrl}/settings';
 
   // GET: Load settings from Spring Boot
   Future<Map<String, dynamic>> getSettings() async {

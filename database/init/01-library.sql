@@ -1,4 +1,4 @@
--- phpMyAdmin SQL Dump
+﻿-- phpMyAdmin SQL Dump
 -- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
@@ -37,7 +37,8 @@ CREATE TABLE `announcements` (
   `title` varchar(160) NOT NULL,
   `expires_on` date NOT NULL,
   `recipient_position` varchar(120) NOT NULL,
-  `topic` varchar(150) NOT NULL
+  `topic` varchar(150) NOT NULL,
+PRIMARY KEY (`announcement_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -48,7 +49,8 @@ CREATE TABLE `announcements` (
 
 CREATE TABLE `author` (
   `Author_ID` int(11) NOT NULL AUTO_INCREMENT,
-  `Author_Name` varchar(150) NOT NULL
+  `Author_Name` varchar(150) NOT NULL,
+  PRIMARY KEY (`Author_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -91,7 +93,8 @@ CREATE TABLE `book` (
   `Publication_Year` int(11) DEFAULT NULL,
   `cover_image` varchar(2048) DEFAULT NULL,
   `publisher_name` varchar(150) DEFAULT NULL,
-  `cover_` varchar(2048) DEFAULT NULL
+  `cover_` varchar(2048) DEFAULT NULL,
+  PRIMARY KEY (`Book_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -104,7 +107,7 @@ INSERT INTO `book` (`Book_ID`, `ISBN`, `Title`, `Description`, `Author_ID`, `Pub
 (13, '9780441172719', 'Dune', NULL, 6, NULL, 15, NULL, NULL, 1965, 'https://covers.openlibrary.org/b/id/11481354-L.jpg', 'Pocket', NULL),
 (15, '9781612680170', 'Rich Dad, Poor Dad', NULL, 8, NULL, 16, NULL, NULL, 1990, 'https://covers.openlibrary.org/b/id/8315603-L.jpg', 'Grand Central Publishing', NULL),
 (16, '9781855496538', 'Harry Potter and the Philosopher\'s Stone', NULL, 13, NULL, 17, NULL, NULL, 1997, 'https://covers.openlibrary.org/b/id/15155833-L.jpg', 'Standaard', NULL),
-(17, '9781607381716', 'Una Puerta, Dos Cerraduras', NULL, 14, NULL, 10, NULL, NULL, 2013, 'https://covers.openlibrary.org/b/id/15159069-L.jpg', 'Taller del éxito exprés', NULL),
+(17, '9781607381716', 'Una Puerta, Dos Cerraduras', NULL, 14, NULL, 10, NULL, NULL, 2013, 'https://covers.openlibrary.org/b/id/15159069-L.jpg', 'Taller del Ã©xito exprÃ©s', NULL),
 (18, '9780764191794', 'Pride and Prejudice', NULL, 15, NULL, 11, NULL, NULL, 1984, 'https://covers.openlibrary.org/b/id/2614012-L.jpg', 'Barron\'s Educational Series', NULL);
 
 -- --------------------------------------------------------
@@ -117,7 +120,8 @@ CREATE TABLE `book_copy` (
   `Copy_ID` int(11) NOT NULL AUTO_INCREMENT,
   `Book_ID` int(11) NOT NULL,
   `Status` varchar(255) NOT NULL,
-  `Location` varchar(100) DEFAULT NULL
+  `Location` varchar(100) DEFAULT NULL,
+  PRIMARY KEY (`Copy_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -158,7 +162,8 @@ CREATE TABLE `borrowing` (
   `Status` varchar(255) NOT NULL DEFAULT 'BORROWED',
   `Renewal_Count` int(11) DEFAULT 0,
   `Fine_Amount` decimal(38,2) NOT NULL DEFAULT 0.00,
-  `Book_Condition` enum('GOOD','MINOR_DAMAGE','LOST') NOT NULL DEFAULT 'GOOD'
+  `Book_Condition` enum('GOOD','MINOR_DAMAGE','LOST') NOT NULL DEFAULT 'GOOD',
+  PRIMARY KEY (`Borrowing_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -184,7 +189,8 @@ INSERT INTO `borrowing` (`Borrowing_ID`, `User_ID`, `Copy_ID`, `Borrow_Date`, `D
 CREATE TABLE `category` (
   `Category_ID` int(11) NOT NULL AUTO_INCREMENT,
   `Category_Name` varchar(100) NOT NULL,
-  `Description` text DEFAULT NULL
+  `Description` text DEFAULT NULL,
+  PRIMARY KEY (`Category_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -228,7 +234,8 @@ CREATE TABLE `library_settings` (
   `max_books_per_student` int(11) NOT NULL,
   `library_logo` longblob DEFAULT NULL,
   `school_email` varchar(255) DEFAULT NULL,
-  `school_location` varchar(500) DEFAULT NULL
+  `school_location` varchar(500) DEFAULT NULL,
+  PRIMARY KEY (`setting_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -259,7 +266,8 @@ CREATE TABLE `notifications` (
   `announcement_id` int(11) DEFAULT NULL,
   `expires_on` date DEFAULT NULL,
   `recipient_positions` text DEFAULT NULL,
-  `valid_until` date DEFAULT NULL
+  `valid_until` date DEFAULT NULL,
+  PRIMARY KEY (`notification_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -287,7 +295,8 @@ INSERT INTO `notifications` (`notification_id`, `title`, `message`, `details`, `
 CREATE TABLE `permissions` (
   `permission_id` int(11) NOT NULL AUTO_INCREMENT,
   `permission_code` varchar(60) NOT NULL,
-  `description` varchar(255) NOT NULL
+  `description` varchar(255) NOT NULL,
+  PRIMARY KEY (`permission_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -312,7 +321,8 @@ INSERT INTO `permissions` (`permission_id`, `permission_code`, `description`) VA
 
 CREATE TABLE `publisher` (
   `Publisher_ID` int(11) NOT NULL AUTO_INCREMENT,
-  `Publisher_Name` varchar(150) NOT NULL
+  `Publisher_Name` varchar(150) NOT NULL,
+  PRIMARY KEY (`Publisher_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -331,7 +341,8 @@ CREATE TABLE `reservations` (
   `Pickup_Location` varchar(255) DEFAULT NULL,
   `hold_until` datetime(6) DEFAULT NULL,
   `Allocated_Copy_ID` int(11) DEFAULT NULL,
-  `Estimated_Available_At` datetime DEFAULT NULL
+  `Estimated_Available_At` datetime DEFAULT NULL,
+  PRIMARY KEY (`Reservation_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -363,7 +374,8 @@ CREATE TABLE `staff` (
   `password_hash` varchar(255) DEFAULT NULL,
   `must_change_password` tinyint(1) NOT NULL DEFAULT 0,
   `profile_photo` longblob DEFAULT NULL,
-  `profile_picture` longblob DEFAULT NULL
+  `profile_picture` longblob DEFAULT NULL,
+  PRIMARY KEY (`staff_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -392,7 +404,8 @@ INSERT INTO `staff` (`staff_id`, `full_name`, `email`, `phone_number`, `role`, `
 
 CREATE TABLE `staff_permissions` (
   `staff_id` int(11) NOT NULL,
-  `permission_id` int(11) NOT NULL
+  `permission_id` int(11) NOT NULL,
+  PRIMARY KEY (`staff_id`,`permission_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -434,7 +447,8 @@ CREATE TABLE `student` (
   `Updated_At` datetime NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
   `must_change_password` tinyint(1) NOT NULL DEFAULT 0,
   `profile_photo` longblob DEFAULT NULL,
-  `profile_picture` longblob DEFAULT NULL
+  `profile_picture` longblob DEFAULT NULL,
+  PRIMARY KEY (`User_ID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -455,21 +469,17 @@ INSERT INTO `student` (`User_ID`, `Full_Name`, `Email`, `Phone_Number`, `Passwor
 --
 -- Indexes for table `announcements`
 --
-ALTER TABLE `announcements`
-  ADD PRIMARY KEY (`announcement_id`);
+
 
 --
 -- Indexes for table `author`
 --
-ALTER TABLE `author`
-  ADD PRIMARY KEY (`Author_ID`);
+
 
 --
 -- Indexes for table `book`
 --
-ALTER TABLE `book`
-  ADD PRIMARY KEY (`Book_ID`),
-  ADD UNIQUE KEY `uk_book_isbn` (`ISBN`),
+ALTER TABLE `book` ADD UNIQUE KEY `uk_book_isbn` (`ISBN`),
   ADD UNIQUE KEY `uq_book_isbn` (`ISBN`),
   ADD KEY `idx_book_author` (`Author_ID`),
   ADD KEY `idx_book_category` (`Category_ID`);
@@ -477,56 +487,43 @@ ALTER TABLE `book`
 --
 -- Indexes for table `book_copy`
 --
-ALTER TABLE `book_copy`
-  ADD PRIMARY KEY (`Copy_ID`),
-  ADD KEY `idx_copy_book` (`Book_ID`);
+ALTER TABLE `book_copy` ADD KEY `idx_copy_book` (`Book_ID`);
 
 --
 -- Indexes for table `borrowing`
 --
-ALTER TABLE `borrowing`
-  ADD PRIMARY KEY (`Borrowing_ID`),
-  ADD KEY `idx_borrowing_user` (`User_ID`),
+ALTER TABLE `borrowing` ADD KEY `idx_borrowing_user` (`User_ID`),
   ADD KEY `idx_borrowing_copy` (`Copy_ID`);
 
 --
 -- Indexes for table `category`
 --
-ALTER TABLE `category`
-  ADD PRIMARY KEY (`Category_ID`);
+
 
 --
 -- Indexes for table `library_settings`
 --
-ALTER TABLE `library_settings`
-  ADD PRIMARY KEY (`setting_id`);
+
 
 --
 -- Indexes for table `notifications`
 --
-ALTER TABLE `notifications`
-  ADD PRIMARY KEY (`notification_id`),
-  ADD KEY `idx_notif_recipient` (`recipient_type`,`recipient_id`);
+ALTER TABLE `notifications` ADD KEY `idx_notif_recipient` (`recipient_type`,`recipient_id`);
 
 --
 -- Indexes for table `permissions`
 --
-ALTER TABLE `permissions`
-  ADD PRIMARY KEY (`permission_id`),
-  ADD UNIQUE KEY `uk_permission_code` (`permission_code`);
+ALTER TABLE `permissions` ADD UNIQUE KEY `uk_permission_code` (`permission_code`);
 
 --
 -- Indexes for table `publisher`
 --
-ALTER TABLE `publisher`
-  ADD PRIMARY KEY (`Publisher_ID`);
+
 
 --
 -- Indexes for table `reservations`
 --
-ALTER TABLE `reservations`
-  ADD PRIMARY KEY (`Reservation_ID`),
-  ADD KEY `idx_res_user` (`User_ID`),
+ALTER TABLE `reservations` ADD KEY `idx_res_user` (`User_ID`),
   ADD KEY `idx_res_book` (`Book_ID`),
   ADD KEY `idx_reservation_book_status_queue` (`Book_ID`,`Status`,`Reservation_Date`,`Reservation_ID`),
   ADD KEY `idx_reservation_user_status` (`User_ID`,`Status`),
@@ -535,58 +532,48 @@ ALTER TABLE `reservations`
 --
 -- Indexes for table `staff`
 --
-ALTER TABLE `staff`
-  ADD PRIMARY KEY (`staff_id`),
-  ADD UNIQUE KEY `uk_staff_email` (`email`);
+ALTER TABLE `staff` ADD UNIQUE KEY `uk_staff_email` (`email`);
 
 --
 -- Indexes for table `staff_permissions`
 --
-ALTER TABLE `staff_permissions`
-  ADD PRIMARY KEY (`staff_id`,`permission_id`),
-  ADD KEY `fk_sp_permission` (`permission_id`);
+ALTER TABLE `staff_permissions` ADD KEY `fk_sp_permission` (`permission_id`);
 
 --
 -- Indexes for table `student`
 --
-ALTER TABLE `student`
-  ADD PRIMARY KEY (`User_ID`),
-  ADD UNIQUE KEY `uk_student_email` (`Email`),
+ALTER TABLE `student` ADD UNIQUE KEY `uk_student_email` (`Email`),
   ADD UNIQUE KEY `uk_student_student_id` (`Student_ID`);
 
 --
 -- AUTO_INCREMENT is defined directly in CREATE TABLE columns for TiDB compatibility.
 
-ALTER TABLE `book`
-  ADD CONSTRAINT `fk_book_author` FOREIGN KEY (`Author_ID`) REFERENCES `author` (`Author_ID`),
+ALTER TABLE `book` ADD CONSTRAINT `fk_book_author` FOREIGN KEY (`Author_ID`) REFERENCES `author` (`Author_ID`),
   ADD CONSTRAINT `fk_book_category` FOREIGN KEY (`Category_ID`) REFERENCES `category` (`Category_ID`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `book_copy`
 --
-ALTER TABLE `book_copy`
-  ADD CONSTRAINT `fk_copy_book` FOREIGN KEY (`Book_ID`) REFERENCES `book` (`Book_ID`) ON DELETE CASCADE;
+ALTER TABLE `book_copy` ADD CONSTRAINT `fk_copy_book` FOREIGN KEY (`Book_ID`) REFERENCES `book` (`Book_ID`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `borrowing`
 --
-ALTER TABLE `borrowing`
-  ADD CONSTRAINT `fk_borrowing_copy` FOREIGN KEY (`Copy_ID`) REFERENCES `book_copy` (`Copy_ID`),
+ALTER TABLE `borrowing` ADD CONSTRAINT `fk_borrowing_copy` FOREIGN KEY (`Copy_ID`) REFERENCES `book_copy` (`Copy_ID`),
   ADD CONSTRAINT `fk_borrowing_student` FOREIGN KEY (`User_ID`) REFERENCES `student` (`User_ID`);
 
 --
 -- Constraints for table `reservations`
 --
-ALTER TABLE `reservations`
-  ADD CONSTRAINT `fk_res_book` FOREIGN KEY (`Book_ID`) REFERENCES `book` (`Book_ID`),
+ALTER TABLE `reservations` ADD CONSTRAINT `fk_res_book` FOREIGN KEY (`Book_ID`) REFERENCES `book` (`Book_ID`),
   ADD CONSTRAINT `fk_res_student` FOREIGN KEY (`User_ID`) REFERENCES `student` (`User_ID`);
 
 --
 -- Constraints for table `staff_permissions`
 --
-ALTER TABLE `staff_permissions`
-  ADD CONSTRAINT `fk_sp_permission` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`permission_id`) ON DELETE CASCADE,
+ALTER TABLE `staff_permissions` ADD CONSTRAINT `fk_sp_permission` FOREIGN KEY (`permission_id`) REFERENCES `permissions` (`permission_id`) ON DELETE CASCADE,
   ADD CONSTRAINT `fk_sp_staff` FOREIGN KEY (`staff_id`) REFERENCES `staff` (`staff_id`) ON DELETE CASCADE;
 COMMIT;
+
 
 

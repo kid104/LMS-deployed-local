@@ -8,7 +8,7 @@ import '../../domain/entities/user.dart';
 import '../models/authenticated_user_model.dart';
 
 class AuthRemoteDataSource {
-  static const String baseUrl = '${ApiConfig.baseUrl}/auth';
+  static final String baseUrl = '${ApiConfig.baseUrl}/auth';
   static const Duration _requestTimeout = Duration(seconds: 45);
 
   Future<AuthenticatedUserModel> login({

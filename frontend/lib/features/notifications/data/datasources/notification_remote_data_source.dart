@@ -6,7 +6,7 @@ import '../../../../core/config/api_config.dart';
 import '../models/library_notification_model.dart';
 
 class NotificationRemoteDataSource {
-  static const String baseUrl = '${ApiConfig.baseUrl}/notifications';
+  static final String baseUrl = '${ApiConfig.baseUrl}/notifications';
 
   // Load notifications addressed to librarians.
   Future<List<LibraryNotificationModel>> getNotifications({
